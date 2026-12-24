@@ -1,0 +1,312 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { services } from "@/data/services";
+import ScrollReveal from "@/components/ScrollReveal";
+
+const heroPanels = [
+  {
+    title: "Alterations",
+    subtitle: "A considered fit for every piece.",
+    text: "Men’s and women’s clothing alterations, finished with care.",
+    image: "/images/aw-tailoring-alterations.webp",
+  },
+  {
+    title: "Custom Stitching",
+    subtitle: "Made to your measurements.",
+    text: "New dresses tailored to order for the fit and style you choose.",
+    image: "/images/aw-tailoring-custom-stitching.webp",
+  },
+  {
+    title: "Embroidery",
+    subtitle: "Personal details, stitched beautifully.",
+    text: "Custom embroidery work for garments and fabrics.",
+    image: "/images/aw-tailoring-embroidery.webp",
+  },
+  {
+    title: "Uniform Stitching",
+    subtitle: "For school and staff teams.",
+    text: "School uniforms for children and staff uniforms for nurses and workwear.",
+    image: "/images/aw-tailoring-uniforms.webp",
+  },
+] as const;
+
+const pillars = [
+  { title: "Alterations & custom fit", text: "Thoughtful tailoring for men’s and women’s clothing.", icon: "shield" },
+  { title: "Made to order", text: "New dresses stitched to your measurements and chosen style.", icon: "leaf" },
+  { title: "Custom embroidery", text: "Detailed embroidery work finished with care.", icon: "clock" },
+  { title: "Wholesale & retail", text: "Explore clothing collections and tailoring services in one place.", icon: "thumbs-up" },
+] as const;
+
+export default function Home() {
+  const [activeCol, setActiveCol] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHovered) return;
+    const timer = window.setTimeout(() => setActiveCol((current) => (current + 1) % heroPanels.length), 4500);
+    return () => window.clearTimeout(timer);
+  }, [activeCol, isHovered]);
+
+  return (
+    <div className="overflow-hidden bg-[#fbfaf6] text-[#1a1710]">
+      <section
+        id="hero"
+        className="relative flex h-[100svh] min-h-[36rem] w-full flex-col overflow-hidden scroll-mt-20 bg-[#11100d] pt-20 lg:h-screen lg:min-h-0 lg:flex-row lg:pt-0"
+        onPointerEnter={(event) => event.pointerType === "mouse" && setIsHovered(true)}
+        onPointerLeave={(event) => event.pointerType === "mouse" && setIsHovered(false)}
+      >
+        {heroPanels.map((panel, index) => (
+          <div
+            key={panel.title}
+            className={"group relative z-10 flex w-full cursor-pointer flex-col overflow-hidden border-b-2 border-white/20 transition-all duration-500 last:border-b-0 lg:h-full lg:w-1/4 lg:border-b-0 lg:border-r-2 lg:last:border-r-0 " + (activeCol === index ? "h-[62%] lg:h-full" : "h-[12.5%] lg:h-full")}
+            onMouseEnter={() => setActiveCol(index)}
+            onClick={() => setActiveCol(index)}
+          >
+            <Image src={panel.image} alt={panel.title} fill sizes="(min-width: 1024px) 25vw, 100vw" className={"object-cover transition duration-700 " + (activeCol === index ? "scale-105 opacity-100" : "scale-100 opacity-55")} />
+            <div className={"absolute inset-0 transition duration-500 " + (activeCol === index ? "bg-[#11100d]/35" : "bg-[#11100d]/65")} />
+            <div className={"relative z-10 flex h-full w-full flex-col justify-end p-5 sm:p-8 lg:p-7 xl:p-10 " + (activeCol === index ? "pb-8 sm:pb-10 lg:pb-12" : "justify-center lg:justify-end")}>
+              <h2 className={"font-display mt-2 font-black text-white transition-all duration-500 " + (activeCol === index ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl lg:text-xl")}>{panel.title}</h2>
+              <div className={"overflow-hidden transition-all duration-500 " + (activeCol === index ? "max-h-40 opacity-100" : "max-h-0 opacity-0")}>
+                <p className="mt-3 text-sm font-bold leading-6 text-white/90">{panel.subtitle}</p>
+                <p className="mt-2 max-w-sm text-xs leading-5 text-white/75">{panel.text}</p>
+                <a href="#contact" className="mt-5 inline-flex rounded-full bg-[#795b0a] px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#99710e]">Ask about this service →</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section id="about" className="scroll-mt-20 bg-white px-5 py-20 sm:px-8 lg:py-28 lg:px-12">
+        <ScrollReveal>
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="relative w-full max-w-[32rem] min-w-0 lg:col-span-6">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] border-8 border-[#f4eedc] shadow-[0_20px_45px_rgba(17,16,13,0.14)]">
+              <Image src="/images/aw-tailoring-atelier.webp" alt="Tailor stitching a garment in a black and gold atelier" fill sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+            <div className="absolute -bottom-5 -right-3 rounded-2xl bg-[#e1b63d] px-5 py-4 shadow-xl sm:-right-6">
+              <p className="font-display text-2xl font-black text-[#11100d]">Made for you</p>
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#795b0a]">with care</p>
+            </div>
+          </div>
+          <div className="flex min-w-0 flex-col gap-5 lg:col-span-6">
+            <Badge>About Abdul Wahid</Badge>
+            <h2 className="font-display text-4xl font-black leading-tight tracking-[-0.04em] text-[#11100d] sm:text-5xl">
+              Tailoring for the way you dress.
+            </h2>
+            <p className="leading-8 text-[#756b55]">
+              Abdul Wahid Tailoring &amp; Embroidery L.L.C. SP offers alterations, custom stitching, embroidery, and school and staff uniform stitching for men and women.
+            </p>
+            <p className="leading-8 text-[#756b55]">
+              Visit us at Shop No. 6, Al Mehairi Building – P-140, Meadhad Rashed, Al Nahda, Sharjah. We serve wholesale and retail customers.
+            </p>
+            <div className="grid grid-cols-3 gap-3 pt-2">
+              <Stat value="4" label="Core services" />
+              <Stat value="M + W" label="Men & women" />
+              <Stat value="W + R" label="Wholesale & retail" />
+            </div>
+            <a href="#contact" className="self-start rounded-full bg-[#795b0a] px-7 py-3.5 font-extrabold text-white transition hover:bg-[#11100d]">
+              Contact our team →
+            </a>
+          </div>
+        </div>
+        </ScrollReveal>
+      </section>
+
+      <section id="services" className="section-grid scroll-mt-20 bg-[#fbfaf6] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <ScrollReveal>
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <Badge>Our services</Badge>
+              <h2 className="font-display mt-4 max-w-2xl text-4xl font-black leading-tight tracking-[-0.04em] text-[#11100d] sm:text-5xl">
+                Tailoring, embroidery & collections.
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-7 text-[#756b55] md:text-right">
+              Alterations and custom work, plus women’s, men’s, school and staff clothing.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <article key={service.title} className="group flex min-h-[410px] flex-col overflow-hidden rounded-[2rem] border border-[#e3d8b4] bg-white shadow-[0_10px_30px_rgba(17,16,13,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(17,16,13,0.13)]">
+                <div className="relative h-48 w-full overflow-hidden">
+                  <Image src={service.image} alt={service.title} fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#11100d]/65 to-transparent" />
+                  <span className="absolute bottom-4 left-5 text-xs font-black uppercase tracking-[0.16em] text-white">{service.kicker}</span>
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-7 sm:p-9">
+                  <div>
+                    <h3 className="font-display text-2xl font-black text-[#11100d] sm:text-3xl">{service.title}</h3>
+                    <p className="mt-3 max-w-lg leading-7 text-[#756b55]">{service.description}</p>
+                  </div>
+                  <a href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[#795b0a] transition group-hover:gap-4">Ask about this service →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+        </ScrollReveal>
+      </section>
+
+      <section id="why-us" className="scroll-mt-20 bg-[#f4eedc] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <ScrollReveal>
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <Badge>Why Abdul Wahid</Badge>
+            <h2 className="font-display mt-4 text-4xl font-black leading-tight tracking-[-0.04em] text-[#11100d] sm:text-5xl">
+              Craft and fit for every occasion.
+            </h2>
+            <p className="mt-4 leading-7 text-[#756b55]">
+              From alterations to custom stitching, embroidery and uniforms, bring your ideas to our Sharjah shop.
+            </p>
+          </div>
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="flex flex-col gap-4 lg:col-span-7">
+              {pillars.map(({ title, text, icon }) => (
+                <div key={title} className="flex items-start gap-5 rounded-2xl border border-[#e3d8b4] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#11100d] text-[#e1b63d]"><PillarIcon name={icon} /></div>
+                  <div>
+                    <h3 className="font-display text-xl font-black text-[#11100d]">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[#756b55]">{text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <div className="rounded-[2rem] bg-[#11100d] p-8 text-white shadow-lg">
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#f1d57d]">Abdul Wahid Tailoring</p>
+                <h3 className="font-display mt-2 text-3xl font-black">Made to fit your style.</h3>
+                <div className="mt-6 space-y-4 text-sm">
+                  {["Alterations", "Custom stitching", "Custom embroidery", "School uniforms", "Staff uniforms"].map((item) => (
+                    <div key={item} className="flex items-center gap-3 border-b border-white/15 pb-3">
+                      <span className="font-black text-[#e1b63d]">✓</span>
+                      <span className="text-[#f6edce]">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-[2rem] bg-[#795b0a] p-8 text-white shadow-lg">
+                <div className="mb-3 text-[#e1b63d]">✦ ✦ ✦</div>
+                <p className="font-display text-2xl font-black leading-tight">Your style. Our craft.</p>
+                <p className="mt-3 text-sm leading-6 text-[#fff9e8]">Visit our tailoring shop in Al Nahda, Sharjah, for wholesale or retail enquiries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        </ScrollReveal>
+      </section>
+
+      <section id="contact" className="scroll-mt-20 bg-white px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <ScrollReveal>
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-16 rounded-[2rem] bg-[#795b0a] p-8 text-center shadow-sm sm:p-12 lg:p-16">
+            <Badge>Let&apos;s connect</Badge>
+            <h2 className="font-display mx-auto mt-4 max-w-2xl text-4xl font-black leading-tight text-white sm:text-5xl">
+              Ready for a better fit?
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg leading-7 text-[#f6edce]">
+              Call or WhatsApp Abdul Wahid Tailoring &amp; Embroidery for stitching, alterations and embroidery enquiries.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a href="tel:+971551907299" className="inline-flex min-w-52 items-center justify-center rounded-full bg-[#e1b63d] px-7 py-3.5 font-extrabold text-[#11100d] transition hover:bg-[#f0ce6a]">
+                Call 055 190 7299 →
+              </a>
+              <a
+                href="https://wa.me/971551907299?text=Hello%20Abdul%20Wahid%20Tailoring%20%26%20Embroidery%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp Abdul Wahid Tailoring at +971 55 190 7299"
+                className="inline-flex min-w-52 items-center justify-center gap-2 rounded-full bg-[#e1b63d] px-7 py-3.5 font-extrabold text-[#11100d] transition hover:bg-[#f0ce6a]"
+              >
+                <svg aria-hidden="true" viewBox="0 0 448 512" className="h-4 w-3.5" fill="currentColor">
+                  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+                </svg>
+                WhatsApp us
+              </a>
+            </div>
+          </div>
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-5">
+              <h3 className="font-display text-3xl font-black text-[#11100d]">Get in touch</h3>
+              <p className="mt-3 leading-7 text-[#756b55]">Contact the shop for tailoring, embroidery, collections and uniform enquiries.</p>
+              <div className="mt-8 space-y-4">
+                <ContactCard label="Shop & WhatsApp" value="+971 55 190 7299" detail="Call or WhatsApp the shop" href="https://wa.me/971551907299" />
+                <ContactCard label="Manager · Abdul Wahid" value="+971 55 999 5097" detail="WhatsApp" href="https://wa.me/971559995097" />
+                <ContactCard label="Email us" value="awahid68@gmail.com" detail="Direct correspondence" href="mailto:awahid68@gmail.com" />
+                <div className="rounded-2xl bg-[#f4eedc] p-5 text-sm">
+                  <p className="font-bold uppercase tracking-wider text-[#756b55]">Find us</p>
+                  <p className="mt-2 font-bold text-[#11100d]">Shop 6, Al Mehairi Building – P-140</p>
+                  <p className="text-[#756b55]">Meadhad Rashed, Al Nahda, Sharjah, UAE</p>
+                  <p className="mt-3 font-bold text-[#11100d]">Working hours</p>
+                  <p className="text-[#756b55]">Saturday–Thursday: 9:00 AM–1:30 PM, 4:00 PM–11:30 PM</p>
+                  <p className="text-[#756b55]">Friday: 4:00 PM–11:30 PM</p>
+                  <p className="text-[#756b55]">Lunch break: 1:30 PM–4:00 PM</p>
+                </div>
+              </div>
+            </div>
+            <div className="relative min-h-[20rem] min-w-0 overflow-hidden rounded-[2rem] border-8 border-[#f4eedc] bg-[#f4eedc] shadow-[0_18px_40px_rgba(17,16,13,0.12)] sm:min-h-[24rem] lg:col-span-7">
+              <iframe
+                title="Abdul Wahid Tailoring location map in Al Nahda, Sharjah"
+                src="https://www.google.com/maps?q=Meadhad+Rashed+Al+Mehairi+Building+P-140+Shop+6+Al+Nahda+Sharjah+United+Arab+Emirates&output=embed"
+                className="absolute inset-0 h-full w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-col gap-3 rounded-2xl border border-white/30 bg-[#11100d]/90 p-4 text-white shadow-lg backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#f1d57d]">Find us</p>
+                  <p className="mt-1 text-sm font-bold">Al Mehairi Building – P-140, Shop 6, Al Nahda, Sharjah</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Meadhad+Rashed+Al+Mehairi+Building+P-140+Shop+6+Al+Nahda+Sharjah+United+Arab+Emirates" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#e1b63d] px-4 py-2.5 text-xs font-extrabold text-[#11100d] transition hover:bg-[#f0ce6a]">
+                  Open map
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        </ScrollReveal>
+      </section>
+    </div>
+  );
+}
+
+function PillarIcon({ name }: { name: "shield" | "leaf" | "clock" | "thumbs-up" }) {
+  const commonProps = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.9,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+    className: "h-6 w-6",
+  };
+
+  if (name === "shield") {
+    return <svg {...commonProps}><path d="M12 3 20 6v5c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-3Z" /><path d="m8.5 12 2.2 2.2 4.8-5" /></svg>;
+  }
+
+  if (name === "leaf") {
+    return <svg {...commonProps}><path d="M20 4C10.5 4 5 8.5 5 15c0 2.8 2.2 5 5 5 6.5 0 10-6.7 10-16Z" /><path d="M4 21c2.5-4.3 5.8-7.6 10-10" /></svg>;
+  }
+
+  if (name === "clock") {
+    return <svg {...commonProps}><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.2 2" /><path d="M5 4.5 3.5 6M19 4.5 20.5 6" /></svg>;
+  }
+
+  return <svg {...commonProps}><path d="M7.5 10.5V8.2a1.7 1.7 0 0 1 3.4 0v2.3" /><path d="M10.9 10.5V6.8a1.7 1.7 0 0 1 3.4 0v3.7" /><path d="M14.3 10.5V8.1a1.7 1.7 0 0 1 3.4 0v5.5c0 3.2-2.2 5.4-5.4 5.4H9.8c-1.4 0-2.7-.7-3.4-1.8L4.1 13a1.6 1.6 0 0 1 2.8-1.6l1.3 1.9" /></svg>;
+}
+
+function Badge({ children }: { children: React.ReactNode }) {
+  return <span className="inline-flex items-center gap-2 rounded-full bg-[#f6edce] px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.08em] text-[#795b0a]">✦ {children}</span>;
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return <div className="rounded-2xl border border-[#e3d8b4] bg-[#fbfaf6] p-4 text-center shadow-sm"><span className="block font-display text-2xl font-black text-[#795b0a]">{value}</span><span className="text-xs font-bold text-[#756b55]">{label}</span></div>;
+}
+
+function ContactCard({ label, value, detail, href }: { label: string; value: string; detail: string; href: string }) {
+  return <a href={href} className="flex items-center gap-4 rounded-2xl bg-[#f4eedc] p-5 transition hover:-translate-y-1 hover:shadow-md"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#11100d] text-xl font-black text-[#e1b63d]">+</div><div className="min-w-0"><div className="text-xs font-bold uppercase tracking-wider text-[#756b55]">{label}</div><div className="truncate font-bold text-[#11100d]">{value}</div><div className="text-xs text-[#756b55]">{detail}</div></div></a>;
+}
