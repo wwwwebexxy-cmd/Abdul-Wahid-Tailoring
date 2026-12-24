@@ -26,7 +26,7 @@ const structuredData = {
         ? {
             "@id": `${siteUrl}/#business`,
             url: siteUrl,
-            logo: `${siteUrl}/images/aw-tailoring-logo-transparent-outlined.png`,
+            logo: `${siteUrl}/images/Luxury%20Gold%20AW%20Tailoring%20Logo.png`,
             image: `${siteUrl}/images/aw-tailoring-collections-ivory.webp`,
           }
         : {}),

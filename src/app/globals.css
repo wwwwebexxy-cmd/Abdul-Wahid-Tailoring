@@ -8,6 +8,9 @@
   --muted: #6B4A14;
   --paper: #FBF8EE;
   --line: #D8C391;
+  --brand-logo-stroke-width: 0.5px;
+  --brand-logo-stroke-width-negative: 0.5px;
+  --brand-logo-stroke-color: #000000;
 }
 
 * { box-sizing: border-box; }
@@ -32,6 +35,14 @@ img { max-width: 100%; }
 
 .font-display {
   font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+}
+
+.brand-logo {
+  filter:
+    drop-shadow(var(--brand-logo-stroke-width) 0 0 var(--brand-logo-stroke-color))
+    drop-shadow(var(--brand-logo-stroke-width-negative) 0 0 var(--brand-logo-stroke-color))
+    drop-shadow(0 var(--brand-logo-stroke-width) 0 var(--brand-logo-stroke-color))
+    drop-shadow(0 var(--brand-logo-stroke-width-negative) 0 var(--brand-logo-stroke-color));
 }
 
 .section-grid {
