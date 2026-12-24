@@ -5,7 +5,7 @@
 }
 
 .eyebrow {
-  color: #b68a19;
+  color: #A9731E;
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .18em;
@@ -13,7 +13,7 @@
 }
 
 .title { margin: 1rem 0 0; font-family: Georgia, serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 500; line-height: 1.08; }
-.copy { max-width: 42rem; margin-top: 1.75rem; color: #756b55; font-size: 1.125rem; line-height: 1.8; }
+.copy { max-width: 42rem; margin-top: 1.75rem; color: #6B4A14; font-size: 1.125rem; line-height: 1.8; }
 
 @media (max-width: 374px) {
   .page { padding: 6.5rem 1rem 4rem; }

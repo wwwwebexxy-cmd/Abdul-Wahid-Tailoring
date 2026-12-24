@@ -19,7 +19,7 @@ export default function ScrollToTop() {
       aria-label="Scroll back to top"
       title="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-5 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#795b0a] text-white shadow-[0_12px_28px_rgba(17,16,13,0.24)] transition hover:-translate-y-1 hover:bg-[#11100d] focus:outline-none focus:ring-4 focus:ring-[#c99a1b]/25 sm:bottom-7 sm:right-7"
+      className="fixed bottom-5 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#A9731E] text-white shadow-[0_12px_28px_rgba(107,74,20,0.24)] transition hover:-translate-y-1 hover:bg-[#C9962C] focus:outline-none focus:ring-4 focus:ring-[#C9962C]/25 sm:bottom-7 sm:right-7"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-none stroke-current stroke-[2.5]">
         <path strokeLinecap="round" strokeLinejoin="round" d="m5 14 7-7 7 7M12 8v10" />

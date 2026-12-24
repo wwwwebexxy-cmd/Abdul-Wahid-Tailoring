@@ -14,11 +14,11 @@ export default function LoadingScreen() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#fbfaf6] transition-opacity duration-500">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#FBF8EE] transition-opacity duration-500">
       <div className="flex flex-col items-center gap-6">
         <BrandLogo />
-        <div className="h-1 w-36 overflow-hidden rounded-full bg-[#e3d8b4]">
-          <div className="h-full w-1/2 animate-pulse rounded-full bg-[#f1d16b]" />
+        <div className="h-1 w-36 overflow-hidden rounded-full bg-[#D8C391]">
+          <div className="h-full w-1/2 animate-pulse rounded-full bg-[#C9962C]" />
         </div>
       </div>
     </div>

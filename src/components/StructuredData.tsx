@@ -26,8 +26,8 @@ const structuredData = {
         ? {
             "@id": `${siteUrl}/#business`,
             url: siteUrl,
-            logo: `${siteUrl}/images/aw-tailoring-logo-transparent.png`,
-            image: `${siteUrl}/images/aw-tailoring-collections.webp`,
+            logo: `${siteUrl}/images/aw-tailoring-logo-transparent-outlined.png`,
+            image: `${siteUrl}/images/aw-tailoring-collections-ivory.webp`,
           }
         : {}),
       name: "Abdul Wahid Tailoring & Embroidery L.L.C. SP",

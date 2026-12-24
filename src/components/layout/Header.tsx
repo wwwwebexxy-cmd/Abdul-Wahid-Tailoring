@@ -17,10 +17,10 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="border-b border-[#3c3217] bg-[#11100d]/95 shadow-[0_8px_26px_rgba(17,16,13,0.18)] backdrop-blur-xl">
+      <div className="border-b border-[#D8C391] bg-[#FBF8EE]/95 shadow-[0_8px_26px_rgba(107,74,20,0.12)] backdrop-blur-xl">
         <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:gap-5 sm:px-8 lg:px-12">
           <Link href="/#hero" aria-label="Abdul Wahid Tailoring home" onClick={() => setIsOpen(false)}>
-            <BrandLogo compact transparent />
+            <BrandLogo compact />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
@@ -28,7 +28,7 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
-                className={"text-sm font-semibold transition-colors hover:text-[#f1d57d] " + (index === 0 ? "text-[#e1b63d]" : "text-[#f6edce]")}
+                className={"text-sm font-semibold text-[#6B4A14] transition-colors hover:text-[#A9731E] " + (index === 0 ? "text-[#A9731E]" : "")}
               >
                 {label}
               </Link>
@@ -42,14 +42,14 @@ export default function Header() {
               rel="noopener noreferrer"
               aria-label="WhatsApp Abdul Wahid Tailoring at +971 55 190 7299"
               title="WhatsApp Abdul Wahid Tailoring"
-              className="hidden items-center gap-2 rounded-full bg-[#795b0a] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_18px_rgba(201,154,27,0.2)] transition hover:-translate-y-0.5 hover:bg-[#11100d] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-[#C9962C] px-5 py-3 text-sm font-extrabold text-[#6B4A14] shadow-[0_8px_18px_rgba(169,115,30,0.2)] transition hover:-translate-y-0.5 hover:bg-[#A9731E] sm:inline-flex"
             >
               <WhatsAppIcon />
               WhatsApp Us
             </a>
             <a
               href="tel:+971551907299"
-              className="hidden items-center gap-2 rounded-full bg-[#795b0a] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_18px_rgba(201,154,27,0.2)] transition hover:-translate-y-0.5 hover:bg-[#11100d] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-[#C9962C] px-5 py-3 text-sm font-extrabold text-[#6B4A14] shadow-[0_8px_18px_rgba(169,115,30,0.2)] transition hover:-translate-y-0.5 hover:bg-[#A9731E] sm:inline-flex"
             >
               <PhoneIcon />
               Call now
@@ -59,7 +59,7 @@ export default function Header() {
               aria-label={isOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={isOpen}
               onClick={() => setIsOpen((value) => !value)}
-              className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f4eedc] text-[#795b0a] lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F1E3C2] text-[#A9731E] lg:hidden"
             >
               {isOpen ? <CloseIcon /> : <MenuIcon />}
             </button>
@@ -68,29 +68,29 @@ export default function Header() {
       </div>
 
       <div
-        className={"fixed inset-0 top-20 z-40 bg-[#11100d]/30 backdrop-blur-sm transition-opacity lg:hidden " + (isOpen ? "opacity-100" : "pointer-events-none opacity-0")}
+        className={"fixed inset-0 top-20 z-40 bg-[#6B4A14]/25 backdrop-blur-sm transition-opacity lg:hidden " + (isOpen ? "opacity-100" : "pointer-events-none opacity-0")}
         onClick={() => setIsOpen(false)}
         aria-hidden="true"
       />
       <div
-        className={"fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col justify-between bg-[#11100d] p-6 text-white shadow-2xl transition-transform duration-300 lg:hidden " + (isOpen ? "translate-x-0" : "-translate-x-full")}
+        className={"fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col justify-between bg-[#FBF8EE] p-6 text-[#6B4A14] shadow-2xl transition-transform duration-300 lg:hidden " + (isOpen ? "translate-x-0" : "-translate-x-full")}
       >
         <div>
-          <div className="flex items-center justify-between border-b border-white/20 pb-4">
-            <BrandLogo compact transparent />
-            <button type="button" aria-label="Close menu" onClick={() => setIsOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4eedc] text-[#795b0a]">
+          <div className="flex items-center justify-between border-b border-[#D8C391] pb-4">
+            <BrandLogo compact />
+            <button type="button" aria-label="Close menu" onClick={() => setIsOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1E3C2] text-[#A9731E]">
               <CloseIcon />
             </button>
           </div>
           <nav aria-label="Mobile navigation" className="mt-6 flex flex-col gap-1">
             {navigation.map(([label, href]) => (
-              <Link key={href} href={href} onClick={() => setIsOpen(false)} className="rounded-2xl px-4 py-3.5 font-bold text-[#f6edce] transition hover:bg-white/10 hover:text-[#f1d57d]">
+              <Link key={href} href={href} onClick={() => setIsOpen(false)} className="rounded-2xl px-4 py-3.5 font-bold text-[#6B4A14] transition hover:bg-[#F1E3C2] hover:text-[#A9731E]">
                 {label}
               </Link>
             ))}
           </nav>
         </div>
-        <a href="tel:+971551907299" className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#795b0a] py-3.5 font-extrabold text-white">
+        <a href="tel:+971551907299" className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C9962C] py-3.5 font-extrabold text-[#6B4A14]">
           <PhoneIcon />
           Call 055 190 7299
         </a>

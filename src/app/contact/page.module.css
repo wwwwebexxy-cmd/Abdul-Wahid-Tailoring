@@ -1,13 +1,13 @@
 .page { max-width: 56rem; margin: 0 auto; padding: 9rem 1.5rem 6rem; }
-.eyebrow { color: #b68a19; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.eyebrow { color: #A9731E; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .title { margin: 1rem 0 0; font-family: Georgia, serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 500; line-height: 1.1; }
-.copy { margin-top: 1.5rem; color: #756b55; font-size: 1.125rem; line-height: 1.8; }
-.form { display: grid; gap: 1.5rem; margin-top: 3rem; padding: 2rem; border-radius: 1.5rem; background: #f4eedc; }
-.label { display: grid; gap: .5rem; color: #1a1710; font-size: .875rem; font-weight: 600; }
-.field { width: 100%; padding: .8rem 1rem; border: 1px solid #e3d8b4; border-radius: .75rem; background: #fff; color: #1a1710; font: inherit; outline: none; }
-.field:focus { border-color: #b68a19; box-shadow: 0 0 0 3px rgb(182 138 25 / .15); }
-.button { justify-self: start; padding: .8rem 1.5rem; border: 0; border-radius: 999px; background: #b68a19; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease; }
-.button:hover { background: #99710e; }
+.copy { margin-top: 1.5rem; color: #6B4A14; font-size: 1.125rem; line-height: 1.8; }
+.form { display: grid; gap: 1.5rem; margin-top: 3rem; padding: 2rem; border-radius: 1.5rem; background: #F1E3C2; }
+.label { display: grid; gap: .5rem; color: #6B4A14; font-size: .875rem; font-weight: 600; }
+.field { width: 100%; padding: .8rem 1rem; border: 1px solid #D8C391; border-radius: .75rem; background: #FBF8EE; color: #6B4A14; font: inherit; outline: none; }
+.field:focus { border-color: #A9731E; box-shadow: 0 0 0 3px rgb(169 115 30 / .15); }
+.button { justify-self: start; padding: .8rem 1.5rem; border: 0; border-radius: 999px; background: #C9962C; color: #6B4A14; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s ease; }
+.button:hover { background: #C9962C; }
 
 @media (max-width: 374px) {
   .page { padding: 6.5rem 1rem 4rem; }

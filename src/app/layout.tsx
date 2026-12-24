@@ -8,7 +8,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
-const socialImage = siteUrl ? `${siteUrl}/images/aw-tailoring-collections.webp` : undefined;
+const socialImage = siteUrl ? `${siteUrl}/images/aw-tailoring-collections-ivory.webp` : undefined;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: siteUrl } } : {}),
@@ -57,7 +57,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-AE">
-      <body className="min-h-screen bg-[#fbfaf6] text-[#1a1710] antialiased">
+      <body className="min-h-screen bg-[#FBF8EE] text-[#6B4A14] antialiased">
         <StructuredData />
         <LoadingScreen />
         <Header />
