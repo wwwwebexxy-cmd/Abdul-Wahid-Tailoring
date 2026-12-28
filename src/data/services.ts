@@ -30,7 +30,7 @@ export const services = [
   {
     title: "Women's Collection",
     kicker: "Wholesale & retail",
-    description: "Salwar Kameez, Abaya & Jalabiya, Western Dresses, Sarees & Blouses, and embroidered dupattas.",
+    description: "Salwar Kameez, Abaya & Jalabiya, Western Dresses, Sarees & Blouses, and embroidered dupattas. We sell lining (cotton and batacrap). Voil 1 mtr 5 AED.",
     icon: "women-collections",
     image: "/images/aw-tailoring-womens-collection-ivory.webp",
   },

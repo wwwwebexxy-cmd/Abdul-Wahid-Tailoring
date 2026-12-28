@@ -91,7 +91,7 @@ export default function Home() {
             </div>
           </div>
           <div className="flex min-w-0 flex-col gap-5 lg:col-span-6">
-            <Badge>About Abdul Wahid</Badge>
+            <Badge>About Abdul Wahid (Professional Pakistani Tailor)</Badge>
             <h2 className="font-display text-4xl font-black leading-tight tracking-[-0.04em] text-[#6B4A14] sm:text-5xl">
               Tailoring for the way you dress.
             </h2>

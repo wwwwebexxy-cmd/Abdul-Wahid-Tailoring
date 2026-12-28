@@ -45,6 +45,13 @@ img { max-width: 100%; }
     drop-shadow(0 var(--brand-logo-stroke-width-negative) 0 var(--brand-logo-stroke-color));
 }
 
+@supports (-webkit-touch-callout: none) {
+  .brand-logo {
+    --brand-logo-stroke-width: 1px;
+    --brand-logo-stroke-width-negative: -1px;
+  }
+}
+
 .section-grid {
   background-image: linear-gradient(to right, rgba(169, 115, 30, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(169, 115, 30, 0.06) 1px, transparent 1px);
