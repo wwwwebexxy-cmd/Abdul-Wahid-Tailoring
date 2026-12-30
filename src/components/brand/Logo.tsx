@@ -16,7 +16,7 @@ export default function BrandLogo({
       width={2172}
       height={724}
       priority={compact}
-      className={"brand-logo " + (small ? "h-12 w-[7.5rem] object-contain sm:h-14 sm:w-[8.5rem]" : compact ? "h-14 w-[8.5rem] object-contain sm:h-16 sm:w-[9.5rem]" : "h-24 w-56 object-contain") + (stroke ? " footer-logo-stroke" : "")}
+      className={"brand-logo " + (small ? "h-12 w-[7.5rem] object-contain sm:h-14 sm:w-[8.5rem]" : compact ? "h-14 w-[9.25rem] object-contain sm:h-16 sm:w-[10.25rem] xl:w-[12.5rem]" : "h-24 w-56 object-contain") + (stroke ? " footer-logo-stroke" : "")}
     />
   );
 }

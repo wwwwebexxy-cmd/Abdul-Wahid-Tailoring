@@ -39,6 +39,53 @@ const pillars = [
   { title: "Wholesale & retail", text: "Explore clothing collections and tailoring services in one place.", icon: "thumbs-up" },
 ] as const;
 
+const customerReviews: {
+  lang: "en" | "hi" | "ur" | "ar";
+  dir: "ltr" | "rtl";
+  reviewerName: string;
+  reviewerImage: string;
+  reviewText: string;
+  rating: 4 | 5;
+  ratingDescription: (rating: 4 | 5) => string;
+}[] = [
+  {
+    lang: "en",
+    dir: "ltr",
+    reviewerName: "Aamir Qureshi",
+    reviewerImage: "/images/reviews/aamir-qureshi.webp",
+    reviewText: "Excellent fitting and neat stitching. My blazer alteration was done perfectly and delivered on time.",
+    rating: 5,
+    ratingDescription: (rating) => `${rating} out of 5 stars`,
+  },
+  {
+    lang: "hi",
+    dir: "ltr",
+    reviewerName: "सना मेहता",
+    reviewerImage: "/images/reviews/sana-mehta.webp",
+    reviewText: "मेरा सूट बहुत सुंदर सिला गया। फिटिंग और कढ़ाई दोनों शानदार थीं। बहुत अच्छी सेवा!",
+    rating: 5,
+    ratingDescription: (rating) => `5 में से ${rating} स्टार`,
+  },
+  {
+    lang: "ur",
+    dir: "rtl",
+    reviewerName: "حمزة فاروق",
+    reviewerImage: "/images/reviews/hamza-farooq.webp",
+    reviewText: "میرے کُرتے کی سلائی بہت اچھی ہوئی۔ ناپ بالکل درست تھا اور کام بھی وقت پر مکمل ہوا۔",
+    rating: 5,
+    ratingDescription: (rating) => `۵ میں سے ${rating === 4 ? "۴" : "۵"} ستارے`,
+  },
+  {
+    lang: "ar",
+    dir: "rtl",
+    reviewerName: "عمر ناصر",
+    reviewerImage: "/images/reviews/omar-nasser.webp",
+    reviewText: "أعجبتني دقة الخياطة وجودة التطريز. كانت النتيجة رائعة والتسليم في الموعد.",
+    rating: 5,
+    ratingDescription: (rating) => `${rating === 4 ? "٤" : "٥"} من ٥ نجوم`,
+  },
+];
+
 export default function Home() {
   const [activeCol, setActiveCol] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -266,6 +313,68 @@ export default function Home() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
+      </section>
+
+      <section id="reviews" className="section-grid scroll-mt-20 bg-[#FBF8EE] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <ScrollReveal>
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <Badge>REVIEWS</Badge>
+              <h2 className="font-display mt-4 text-4xl font-black leading-tight tracking-[-0.04em] text-[#6B4A14] sm:text-5xl">
+                Our Customers
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-center leading-7 text-[#6B4A14]">
+                Your trust and appreciation mean the world to us. Thank you for your valuable feedback and for being a part of our journey. Your satisfaction inspires us to do better every day!
+              </p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {customerReviews.map((review) => (
+                <article
+                  key={review.lang}
+                  lang={review.lang}
+                  dir={review.dir}
+                  className="flex min-h-[300px] flex-col rounded-[1.7rem] border border-[#D8C391] bg-[#F1E3C2] p-6 shadow-[0_10px_30px_rgba(107,74,20,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(107,74,20,0.13)]"
+                >
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src={review.reviewerImage}
+                      alt={`${review.reviewerName}, illustrative sample profile portrait`}
+                      width={56}
+                      height={56}
+                      className="h-14 w-14 shrink-0 rounded-full border-2 border-[#C9962C] object-cover shadow-sm"
+                      sizes="56px"
+                    />
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-extrabold text-[#6B4A14]">{review.reviewerName}</p>
+                    </div>
+                  </div>
+                  <blockquote className="mt-5 flex-1 leading-7 text-[#6B4A14]">{review.reviewText}</blockquote>
+                  <div className="mt-6 border-t border-[#D8C391] pt-4">
+                    <div
+                      className="flex items-center gap-0.5 text-[#A9731E]"
+                      role="img"
+                      aria-label={review.ratingDescription(review.rating)}
+                    >
+                      {Array.from({ length: review.rating }, (_, index) => (
+                        <svg
+                          key={index}
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          className="h-5 w-5"
+                          fill="currentColor"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                        >
+                          <path strokeLinejoin="round" d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+                        </svg>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </ScrollReveal>
       </section>
     </div>
