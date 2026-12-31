@@ -20,7 +20,7 @@ export default function Header() {
       <div className="border-b border-[#D8C391] bg-[#FBF8EE]/95 shadow-[0_8px_26px_rgba(107,74,20,0.12)] backdrop-blur-xl">
         <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:gap-5 sm:px-8 lg:px-12">
           <Link href="/#hero" aria-label="Abdul Wahid Tailoring home" onClick={() => setIsOpen(false)}>
-            <BrandLogo compact />
+            <BrandLogo compact eager />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
@@ -77,7 +77,7 @@ export default function Header() {
       >
         <div>
           <div className="flex items-center justify-between border-b border-[#D8C391] pb-4">
-            <BrandLogo compact />
+            <BrandLogo compact eager />
             <button type="button" aria-label="Close menu" onClick={() => setIsOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1E3C2] text-[#A9731E]">
               <CloseIcon />
             </button>

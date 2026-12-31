@@ -8,10 +8,13 @@ import ScrollToTop from "@/components/ScrollToTop";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
-const socialImage = siteUrl ? `${siteUrl}/images/aw-tailoring-collections-ivory.webp` : undefined;
+const vercelUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined;
+const metadataBaseUrl = siteUrl ?? vercelUrl ?? (process.env.NODE_ENV === "development" ? "http://localhost:3000" : undefined);
+const socialImage = siteUrl ? `${siteUrl}/assets/brand-logo.png` : "/assets/brand-logo.png";
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: siteUrl } } : {}),
+  ...(metadataBaseUrl ? { metadataBase: new URL(metadataBaseUrl) } : {}),
+  ...(siteUrl ? { alternates: { canonical: siteUrl } } : {}),
   title: {
     default: "Abdul Wahid Tailoring & Embroidery | Al Nahda, Sharjah",
     template: "%s | Abdul Wahid Tailoring",
@@ -30,6 +33,10 @@ export const metadata: Metadata = {
   authors: [{ name: "Abdul Wahid Tailoring & Embroidery L.L.C. SP" }],
   creator: "Abdul Wahid Tailoring & Embroidery L.L.C. SP",
   publisher: "Abdul Wahid Tailoring & Embroidery L.L.C. SP",
+  icons: {
+    icon: "/assets/brand-logo.png",
+    apple: "/assets/brand-logo.png",
+  },
   robots: {
     index: true,
     follow: true,
@@ -42,13 +49,13 @@ export const metadata: Metadata = {
     siteName: "Abdul Wahid Tailoring & Embroidery",
     locale: "en_AE",
     type: "website",
-    ...(socialImage ? { images: [{ url: socialImage, width: 1774, height: 887, alt: "Tailored women’s and men’s clothing at Abdul Wahid Tailoring" }] } : {}),
+    images: [{ url: socialImage, width: 1254, height: 1254, alt: "AW Collection logo — Style, Elegance, You" }],
   },
   twitter: {
-    card: socialImage ? "summary_large_image" : "summary",
+    card: "summary_large_image",
     title: "Abdul Wahid Tailoring & Embroidery | Sharjah",
     description: "Alterations, custom stitching, embroidery and uniforms in Al Nahda, Sharjah.",
-    ...(socialImage ? { images: [socialImage] } : {}),
+    images: [socialImage],
   },
 };
 

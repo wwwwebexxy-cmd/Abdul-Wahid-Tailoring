@@ -8,9 +8,6 @@
   --muted: #6B4A14;
   --paper: #FBF8EE;
   --line: #D8C391;
-  --brand-logo-stroke-width: 0.5px;
-  --brand-logo-stroke-width-negative: 0.5px;
-  --brand-logo-stroke-color: #000000;
 }
 
 * { box-sizing: border-box; }
@@ -37,21 +34,6 @@ img { max-width: 100%; }
   font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
 }
 
-.brand-logo {
-  filter:
-    drop-shadow(var(--brand-logo-stroke-width) 0 0 var(--brand-logo-stroke-color))
-    drop-shadow(var(--brand-logo-stroke-width-negative) 0 0 var(--brand-logo-stroke-color))
-    drop-shadow(0 var(--brand-logo-stroke-width) 0 var(--brand-logo-stroke-color))
-    drop-shadow(0 var(--brand-logo-stroke-width-negative) 0 var(--brand-logo-stroke-color));
-}
-
-@supports (-webkit-touch-callout: none) {
-  .brand-logo {
-    --brand-logo-stroke-width: 1px;
-    --brand-logo-stroke-width-negative: -1px;
-  }
-}
-
 .section-grid {
   background-image: linear-gradient(to right, rgba(169, 115, 30, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(169, 115, 30, 0.06) 1px, transparent 1px);
@@ -61,14 +43,6 @@ img { max-width: 100%; }
 .hero-glow {
   background: radial-gradient(circle at 70% 18%, rgba(201, 150, 44, 0.18), transparent 32%),
     radial-gradient(circle at 8% 76%, rgba(169, 115, 30, 0.12), transparent 23%);
-}
-
-.footer-logo-stroke {
-  filter: drop-shadow(1px 0 0 rgba(201, 150, 44, 0.95))
-    drop-shadow(-1px 0 0 rgba(201, 150, 44, 0.95))
-    drop-shadow(0 1px 0 rgba(201, 150, 44, 0.95))
-    drop-shadow(0 -1px 0 rgba(201, 150, 44, 0.95))
-    drop-shadow(0 0 5px rgba(201, 150, 44, 0.2));
 }
 
 .floating-action {

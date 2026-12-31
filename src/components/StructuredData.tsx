@@ -1,4 +1,5 @@
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
+const logoUrl = siteUrl ? `${siteUrl}/assets/brand-logo.png` : "/assets/brand-logo.png";
 
 const services = [
   "Alterations for men’s and women’s clothing",
@@ -26,10 +27,10 @@ const structuredData = {
         ? {
             "@id": `${siteUrl}/#business`,
             url: siteUrl,
-            logo: `${siteUrl}/images/Luxury%20Gold%20AW%20Tailoring%20Logo.png`,
             image: `${siteUrl}/images/aw-tailoring-collections-ivory.webp`,
           }
         : {}),
+      logo: logoUrl,
       name: "Abdul Wahid Tailoring & Embroidery L.L.C. SP",
       alternateName: "عبد الواحد للخياطة و التطريز",
       description:
