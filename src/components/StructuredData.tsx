@@ -1,5 +1,5 @@
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
-const logoUrl = siteUrl ? `${siteUrl}/assets/brand-logo.png` : "/assets/brand-logo.png";
+const logoUrl = siteUrl ? `${siteUrl}/assets/final-brand-logo.png` : "/assets/final-brand-logo.png";
 
 const services = [
   "Alterations for men’s and women’s clothing",

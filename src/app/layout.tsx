@@ -10,7 +10,7 @@ import "./globals.css";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
 const vercelUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined;
 const metadataBaseUrl = siteUrl ?? vercelUrl ?? (process.env.NODE_ENV === "development" ? "http://localhost:3000" : undefined);
-const socialImage = siteUrl ? `${siteUrl}/assets/brand-logo.png` : "/assets/brand-logo.png";
+const socialImage = siteUrl ? `${siteUrl}/assets/final-brand-logo.png` : "/assets/final-brand-logo.png";
 
 export const metadata: Metadata = {
   ...(metadataBaseUrl ? { metadataBase: new URL(metadataBaseUrl) } : {}),
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   creator: "Abdul Wahid Tailoring & Embroidery L.L.C. SP",
   publisher: "Abdul Wahid Tailoring & Embroidery L.L.C. SP",
   icons: {
-    icon: "/assets/brand-logo.png",
-    apple: "/assets/brand-logo.png",
+    icon: "/assets/final-brand-logo.png",
+    apple: "/assets/final-brand-logo.png",
   },
   robots: {
     index: true,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     siteName: "Abdul Wahid Tailoring & Embroidery",
     locale: "en_AE",
     type: "website",
-    images: [{ url: socialImage, width: 1254, height: 1254, alt: "AW Collection logo — Style, Elegance, You" }],
+    images: [{ url: socialImage, width: 2172, height: 724, alt: "AW Collection logo — Style, Elegance, You" }],
   },
   twitter: {
     card: "summary_large_image",
