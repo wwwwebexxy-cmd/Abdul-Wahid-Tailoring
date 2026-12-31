@@ -22,7 +22,7 @@ export default function BrandLogo({
 
   return (
     <Image
-      src="/assets/final-brand-logo.png"
+      src="/assets/final-brand-png.png"
       alt="AW Collection logo — Style, Elegance, You"
       width={2172}
       height={724}
